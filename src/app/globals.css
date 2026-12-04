@@ -608,7 +608,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .memo-tools label { display: grid; gap: 5px; color: #586486; font-size: .72rem; font-weight: 800; }
 .memo-tools input, .memo-tools select { width: 100%; min-width: 0; padding: 10px 11px; border: 1px solid rgb(88 100 134 / 20%); border-radius: 11px; background: #fffdf9; color: #586486; font: inherit; }
 .memo-section { display: grid; gap: 8px; }
-.memo-section > .rk-section-title { margin: 0; }
+.memo-section > .rk-section-title { margin: 0; }\n.memo-topic-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }\n.memo-topic-tabs::-webkit-scrollbar { display: none; }\n.memo-topic-tabs button { flex: 0 0 auto; min-height: 40px; padding: 8px 15px; border: 1px solid rgb(88 100 134 / 18%); border-radius: 999px; background: #fbf6ef; color: #586486; font: inherit; font-size: .76rem; font-weight: 800; white-space: nowrap; }\n.memo-topic-tabs button.is-active { border-color: #FFBE46; background: rgb(255 190 70 / 34%); }\n.memo-topic-heading { margin: 4px 0 0; color: #586486; font-size: .82rem; }
 .memo-list { display: grid; gap: 8px; }
 .memo-row { display: grid; min-width: 0; gap: 8px; }
 .memo-row h3 { margin: 0; overflow-wrap: anywhere; color: #586486; font-size: .92rem; }
