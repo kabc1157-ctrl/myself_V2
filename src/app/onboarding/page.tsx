@@ -8,7 +8,7 @@ export default async function OnboardingPage() {
   if (!user) redirect("/auth/login");
   const { data: profile } = await supabase.from("profiles").select("nickname,timezone,onboarding_step,assessment_status").eq("user_id", user.id).maybeSingle();
   const { data: completedAssessment } = await supabase.from("personality_assessments").select("status").eq("user_id", user.id).eq("status", "completed").maybeSingle();
-  if (profile?.onboarding_step === "completed" || completedAssessment?.status === "completed") redirect("/home");
+  if (profile?.onboarding_step === "completed" || profile?.assessment_status === "completed" || completedAssessment?.status === "completed") redirect("/home");
   const { data: assessment } = await supabase.from("personality_assessments").select("answers_json").eq("user_id", user.id).eq("status", "in_progress").maybeSingle();
   const { data: modules } = await supabase.from("module_preferences").select("module_key,enabled").eq("user_id", user.id);
   const { data: consents } = await supabase.from("ai_consents").select("consent_key,consented").eq("user_id", user.id);
