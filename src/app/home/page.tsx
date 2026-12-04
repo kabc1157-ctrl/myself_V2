@@ -4,10 +4,21 @@ import { AppShell } from "@/shared/components/app-shell";
 import { listCalendarEventsRange } from "@/core/integrations/google-calendar/repository";
 import { calculatePay, workedMinutes } from "@/core/payroll";
 import { HomeClient } from "./home-client";
+import { Suspense } from "react";
 import { getLifeBalancePeriod } from "@/core/life-balance-actions";
 
-export default async function Home() {
+function HomeSkeleton() {
+  return <div aria-label="홈 화면을 불러오는 중" aria-live="polite" className="home-fast-shell">
+    <section className="home-fast-greeting"><span/><strong/><p/></section>
+    <section className="home-fast-summary"><strong/><button aria-hidden="true" tabIndex={-1}/></section>
+    <section className="home-fast-card"><strong/><div/><div/></section>
+    <section className="home-fast-card home-fast-card-large"><strong/><div/><div/></section>
+  </div>;
+}
+
+async function HomeContent() {
   const supabase = await createSupabaseServerClient(); const { data: { user } } = await supabase.auth.getUser(); if (!user) redirect("/auth/login");
+  const lifeBalancePromise = getLifeBalancePeriod("7d");
   const { data: profile } = await supabase.from("profiles").select("nickname,timezone").eq("user_id", user.id).maybeSingle(); const timeZone = profile?.timezone || "Asia/Seoul"; const now = new Date(); const date = new Intl.DateTimeFormat("en-CA", { timeZone }).format(now); const month = date.slice(0, 7); const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone, hour: "2-digit", hour12: false }).format(now)); const greeting = hour < 6 ? "좋은 새벽이에요." : hour < 12 ? "좋은 아침이에요." : hour < 18 ? "좋은 오후예요." : "좋은 저녁이에요."; const dayOfWeek = new Date(date + "T00:00:00Z").getUTCDay();
   const [{ data: prefs }, { data: priorities }, { data: todos }, { data: routines }, { data: occurrences }, { data: checklists }, { data: memos }, { data: projects }, { data: projectTodos }, { data: diary }, { data: plans }, { data: homeOrder }, { data: monthlyDiary }, { data: exerciseRecords }, { data: readingBooks }, { data: readingLogs }, { data: workShifts }, { data: investmentTrades }] = await Promise.all([
     supabase.from("module_preferences").select("module_key,enabled").eq("user_id", user.id),
@@ -44,6 +55,10 @@ export default async function Home() {
   const payrollRows = (workShifts ?? []).map((shift) => ({ ...shift, calculatedPay: calculatePay(shift), workedMinutes: workedMinutes(shift) }));
   const payrollMinutes = payrollRows.reduce((sum, shift) => sum + (shift.workedMinutes ?? 0), 0);
   const summaryStats = { diaryDays: new Set((monthlyDiary ?? []).map((item) => item.entry_date)).size, exerciseDays, stretchDays: exerciseByType("stretching"), cardioDays: exerciseByType("cardio"), strengthDays: exerciseByType("strength"), completedBooks, currentBooks, monthReadingLogs, payrollAmount: payrollRows.reduce((sum, shift) => sum + shift.calculatedPay, 0), payrollCount: payrollRows.length, payrollMinutes, investmentCount: (investmentTrades ?? []).length, investmentAmount: (investmentTrades ?? []).reduce((sum, trade) => sum + Number(trade.total_amount), 0) };
-  const lifeBalance = await getLifeBalancePeriod("7d");
-  return <AppShell><HomeClient data={{ lifeBalance, date, timeZone, currentHour: Number(new Intl.DateTimeFormat("en-US", { timeZone, hour: "2-digit", minute: "2-digit", hour12: false }).format(now)) + Number(new Intl.DateTimeFormat("en-US", { timeZone, minute: "2-digit" }).format(now)) / 60, nickname: profile?.nickname ?? "", greeting, priorities: priorityData, routine, events: calendar.events, calendar, todos: todoData, plans: (plans ?? []).map((item) => ({ ...item, todos: Array.isArray(item.todos) ? item.todos[0] ?? null : item.todos })), checklists: show("memo") ? checklistData : [], memos: show("memo") ? memos ?? [] : [], projects: show("schedule") ? projectData : [], diary: diary ?? [], summaryStats, summaryOrder: Array.isArray(homeOrder?.summary_order) ? homeOrder.summary_order.filter((key): key is string => typeof key === "string") : [], modules: { schedule: show("schedule"), memo: show("memo"), project: show("schedule"), exercise: show("exercise"), reading: show("reading"), payroll: show("payroll"), investment: show("investment") } }} /></AppShell>;
+  const lifeBalance = await lifeBalancePromise;
+  return <HomeClient data={{ lifeBalance, date, timeZone, currentHour: Number(new Intl.DateTimeFormat("en-US", { timeZone, hour: "2-digit", minute: "2-digit", hour12: false }).format(now)) + Number(new Intl.DateTimeFormat("en-US", { timeZone, minute: "2-digit" }).format(now)) / 60, nickname: profile?.nickname ?? "", greeting, priorities: priorityData, routine, events: calendar.events, calendar, todos: todoData, plans: (plans ?? []).map((item) => ({ ...item, todos: Array.isArray(item.todos) ? item.todos[0] ?? null : item.todos })), checklists: show("memo") ? checklistData : [], memos: show("memo") ? memos ?? [] : [], projects: show("schedule") ? projectData : [], diary: diary ?? [], summaryStats, summaryOrder: Array.isArray(homeOrder?.summary_order) ? homeOrder.summary_order.filter((key): key is string => typeof key === "string") : [], modules: { schedule: show("schedule"), memo: show("memo"), project: show("schedule"), exercise: show("exercise"), reading: show("reading"), payroll: show("payroll"), investment: show("investment") } }} />;
+}
+
+export default function Home() {
+  return <AppShell><Suspense fallback={<HomeSkeleton/>}><HomeContent/></Suspense></AppShell>;
 }
