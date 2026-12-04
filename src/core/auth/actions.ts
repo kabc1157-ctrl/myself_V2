@@ -33,11 +33,11 @@ export async function signIn(_previous: AuthActionState, formData: FormData): Pr
   const { data: { user } } = await supabase.auth.getUser();
   const [{ data: profile }, { data: assessment }] = user
     ? await Promise.all([
-        supabase.from("profiles").select("onboarding_step").eq("user_id", user.id).maybeSingle(),
+        supabase.from("profiles").select("onboarding_step,assessment_status").eq("user_id", user.id).maybeSingle(),
         supabase.from("personality_assessments").select("status").eq("user_id", user.id).maybeSingle(),
       ])
     : [{ data: null }, { data: null }];
-  redirect(profile?.onboarding_step === "completed" || assessment?.status === "completed" ? "/home" : "/onboarding");
+  redirect(profile?.onboarding_step === "completed" || profile?.assessment_status === "completed" || assessment?.status === "completed" ? "/home" : "/onboarding");
 }
 
 export async function signOut() { const supabase = await createSupabaseServerClient(); await supabase.auth.signOut(); redirect("/auth/login"); }
