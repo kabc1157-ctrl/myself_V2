@@ -13,10 +13,10 @@ export async function GET(request: Request) {
   const { data: { user } } = await supabase.auth.getUser();
   if (user) {
     const [{ data: profile }, { data: assessment }] = await Promise.all([
-      supabase.from("profiles").select("onboarding_step").eq("user_id", user.id).maybeSingle(),
+      supabase.from("profiles").select("onboarding_step,assessment_status").eq("user_id", user.id).maybeSingle(),
       supabase.from("personality_assessments").select("status").eq("user_id", user.id).maybeSingle(),
     ]);
-    if (profile?.onboarding_step === "completed" || assessment?.status === "completed") {
+    if (profile?.onboarding_step === "completed" || profile?.assessment_status === "completed" || assessment?.status === "completed") {
       return NextResponse.redirect(new URL("/home", request.url));
     }
   }
