@@ -601,8 +601,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media(max-width:420px){.project-form-grid{grid-template-columns:1fr}.project-detail-heading{align-items:stretch;flex-direction:column}.project-detail-heading .rk-actions{width:100%}.project-card{align-items:flex-start;flex-direction:column}.project-card .rk-button{width:100%}}
 .memo-page { gap: 16px; }
-.memo-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.memo-tabs button { min-height: 46px; border: 1px solid rgb(88 100 134 / 16%); border-radius: 12px; background: #fbf6ef; color: #586486; font: inherit; font-size: .8rem; font-weight: 800; }
+.memo-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.memo-tabs button { min-height: 74px; border: 2px solid rgb(88 100 134 / 14%); border-radius: 22px; background: #fbf6ef; color: #586486; font: inherit; font-size: clamp(1rem, 4vw, 1.35rem); font-weight: 800; }
 .memo-tabs button.is-active { border-color: #FFBE46; background: rgb(255 190 70 / 34%); }
 .memo-tools { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px; }
 .memo-tools label { display: grid; gap: 5px; color: #586486; font-size: .72rem; font-weight: 800; }
