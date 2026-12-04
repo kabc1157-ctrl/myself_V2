@@ -612,7 +612,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .memo-list { display: grid; gap: 8px; }
 .memo-row { display: grid; min-width: 0; gap: 8px; }
 .memo-row h3 { margin: 0; overflow-wrap: anywhere; color: #586486; font-size: .92rem; }
-.memo-row .rk-original-text { margin-block: 5px 0; }
+.memo-row .rk-original-text { margin-block: 5px 0; }\n.memo-row-collapsible { gap: 0; }\n.memo-row-heading { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 10px; }\n.memo-title-toggle { display: flex; min-width: 0; flex: 1; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }\n.memo-title-toggle h3 { min-width: 0; flex: 1; }\n.memo-title-chevron { color: #7e7973; font-size: 1.15rem; line-height: 1; transition: transform .15s ease; }\n.memo-row-collapsible.is-open .memo-title-chevron { transform: rotate(180deg); }\n.memo-icon-actions { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; }\n.memo-row-details { display: grid; gap: 4px; padding: 10px 2px 2px; }\n.memo-row-details .rk-original-text { white-space: pre-wrap; }
 .rk-form label.memo-pin-toggle { display: flex !important; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; width: max-content; color: #586486; font-size: .68rem; font-weight: 600; }
 .memo-pin-toggle input, .checklist-items input { width: 14px; height: 14px; accent-color: #FFBE46; }
 .memo-page .rk-form { position: relative; }
